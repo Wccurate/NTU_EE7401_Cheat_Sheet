@@ -1,0 +1,53 @@
+## LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.ist
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*-blx.bib
+*.lol
+*.mw
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.pdfsync
+*.fmt
+*.fot
+*.cb
+*.cb2
+*.spl
+*.dvi
+*.ps
+*.eps
+
+## latexmk auxiliary directory
+_latexmk/
+
+## minted and listings outputs
+_minted*
+*.listing
+
+## Mac / editor cruft
+.DS_Store
+*.swp
+*.bak
