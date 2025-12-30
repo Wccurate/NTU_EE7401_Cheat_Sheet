@@ -51,3 +51,8 @@ _minted*
 .DS_Store
 *.swp
 *.bak
+
+## Vscode settings
+.vscode/
+*.code-workspace
+
