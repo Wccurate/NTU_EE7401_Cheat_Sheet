@@ -39,6 +39,7 @@
 *.dvi
 *.ps
 *.eps
+main.pdf
 
 ## latexmk auxiliary directory
 _latexmk/
