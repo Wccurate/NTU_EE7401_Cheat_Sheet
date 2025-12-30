@@ -1,30 +1,146 @@
-# NTU EE7401 Probability and Random Processes Cheat Sheet
+<div align="center">
 
-## Disclaimer
+# 📚 NTU EE7401 Cheat Sheet
+### [Probability and Random Processes]
 
-‼️ Before diving into this treasure trove of condensed knowledge, a couple of friendly heads-ups‼️:
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![LaTeX](https://img.shields.io/badge/Language-LaTeX-green.svg)
+![Year](https://img.shields.io/badge/Academic%20Year-AY2025-orange)
 
-- **Examination Policy Check**: The world of academia is ever-evolving, and so are its rules. If you're gearing up for an exam, double-check if 'NTU EE7401 Probability and Random Processes' is still a restricted open-book exam. Policies have a knack for changing when you least expect them to.
-- **Mistakes? Could Be!**: As much as I'd like to claim perfection, I'm only human. So, there's a slim chance that this cheat sheet might harbor a few errors. I'm not responsible if they sneak into your answers, but hey, feel free to play the hero by pointing them out. Found a mistake? Open an issue, and let's squash those bugs together!
+</div>
+
+## 📖 Project Description
+
+This repository hosts the source code for the cheat sheet used in the **AY2025 EE7401** final examination. It features a **highly compact layout** synchronized with the **latest curriculum**.
+
+The content is designed to be concise yet comprehensive, stripping away redundant descriptions to maximize space for complex formulas and models.
+
+<!-- 如果你想加成绩截图，把下面这行注释取消掉 -->
+<!-- <div align="center"><img src="assets/grade_screenshot.png" width="60%" alt="Exam Result"/></div> -->
+
+---
+
+## ⚠️ Disclaimer
+
+> [!IMPORTANT]
+> **Before using this cheat sheet, PLEASE verify the following points to ensure compliance and accuracy:**
+
+*   **🎓 Examination Policy Verification**: Academic regulations change. Please strictly verify if **EE7401 (Probability and Random Processes)** is still conducted as a **Restricted Open-Book** exam for your current semester.
+*   **🔍 Accuracy Check**: While every effort has been made to ensure accuracy, this document may still contain errata. You are strongly advised to **double-check formulas and definitions** against official lecture notes.
+*   **📅 Syllabus Alignment**: Lecture content evolves annually. Please cross-reference this sheet with your current syllabus to ensure **full coverage**, and manually add any new topics to guarantee you are fully prepared.
+
+---
+
+## 🛠️ How to Use This Cheat Sheet
+
+### 1. Compilation
+You can compile this cheat sheet using a local LaTeX environment or an online editor like Overleaf.
+
+*   **Local Compilation**: Ensure you have a TeX distribution installed (e.g., TeX Live, MacTeX). Run the following command in your terminal:
+    ```bash
+    pdflatex main.tex
+    ```
+    *> Note: Run the command multiple times if necessary to resolve cross-references.*
+
+*   **Overleaf**: Simply upload the project folder to Overleaf and set the compiler to **pdfLaTeX** in the project menu.
+
+### 2. Customization
+The project is split into content (`main.tex`) and configuration (`preamble.tex`) to facilitate updates:
+
+*   **Adding Content (`main.tex`)**:
+    The document uses a 4-column layout. To add a new topic, use the `\bulletPoint` command defined in the preamble:
+    ```latex
+    \bulletPoint{Topic Name}:
+    Your content here...
+    ```
+
+*   **Modifying Styles (`preamble.tex`)**:
+    Edit this file to change package imports, page margins, fonts, or custom command definitions.
+
+---
+
+## 🙌 Acknowledgements
+
+This cheat sheet is built upon the excellent foundation of [**2023_NTU_EE7401_Cheat_Sheet**](https://github.com/JiangpengLI86/2023_NTU_EE7401_Cheat_Sheet.git).
+
+While the underlying LaTeX structure and some fundamental concepts originate from their work, this repository represents a **significant revision** tailored specifically for the **2025 Academic Year**.
+
+**Key modifications include:**
+*   **🚀 Exam-Oriented Restructuring**: The content has been reorganized to facilitate faster referencing under exam conditions.
+*   **📈 Syllabus Alignment**: Definitions have been refined, and specific notes on **Random Processes** (which are subject to yearly variations) have been updated to align with the current NTU EE7401 curriculum.
+
+I explicitly thank the original author for their open-source contribution.
+
+---
+
+## ⚖️ License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+<div align="center">
+
+**Hope this helps you ace the EE7401 exam.**
+**Good luck! 🚀**
+
+</div>
+
+<!-- # NTU EE7401 Cheat Sheet [PROBABILITY AND RANDOM PROCESSES]
 
 ## Project Description
 
-Welcome to the world of 'Probability and Random Processes', a place where randomness is the only constant! From 2023, professors decided to make EE7401 a restricted open book exam. Great news for folks like me whose brains tend to go on a vacation during exams. 
+This repository hosts the source code for the cheat sheet used in the AY2025 EE7401 final examination. It features a highly compact layout synchronized with the latest curriculum.
 
-This project is a lighthearted attempt to distill the vast ocean of this course into a nifty cheat sheet. Think of it as your compact companion in navigating the turbulent waters of probability and random processes. 
+## Disclaimer
 
-BTW, this project is firstly created on Overleaf, you may view it via this **[LINK](https://www.overleaf.com/read/xbstyvrmtzdm#f8d40b)**. The newest version will be on the Overleaf as well.
+‼️ Before using this cheat sheet directly, PLEASE kindly check following tips to make sure the Completeness of lecture content and auy other academic rule ‼️:
+
+- **Examination Policy Verification**: Academic regulations change. Please strictly verify if EE7401 (Probability and Random Processes) is still conducted as a Restricted Open-Book exam for your current semester. 
+
+- **Accuracy Check**: While every effort has been made to ensure accuracy, this document may still contain errata. You are strongly advised to double-check formulas and definitions against official lecture notes.
+
+- **Syllabus Alignment & Completeness**: Lecture content evolves annually. Please cross-reference this sheet with your current syllabus to ensure full coverage, and manually add any new topics to guarantee you are fully prepared.
+
 
 ## How to Use This Cheat Sheet
 
-To navigate this cheat sheet with ease, here's a little guide on our formatting style:
+### Compilation
 
-Before each small topic or key concept, a <u>***bold, italic and underlined Bulletpoint name***</u> is placed. With these formatting cues, you'll be able to swiftly locate and absorb the information you need, exactly when you need it.
+You can compile this cheat sheet using a local LaTeX environment or an online editor like Overleaf.
+
+- **Local Compilation**: Ensure you have a TeX distribution installed (e.g., TeX Live, MacTeX). Run the following command in your terminal:
+  ```bash
+  pdflatex main.tex
+  ```
+  *Note: Run the command multiple times if necessary to resolve cross-references.*
+
+- **Overleaf**: Simply upload the project folder to Overleaf and set the compiler to **pdfLaTeX** in the project menu.
+
+### Customization
+
+The project is split into content (`main.tex`) and configuration (`preamble.tex`) to facilitate updates:
+
+- **Adding Content (`main.tex`)**:
+  The document uses a 4-column layout. To add a new topic, use the `\bulletPoint` command defined in the preamble:
+  ```latex
+  \bulletPoint{Topic Name}:
+  Your content here...
+  ```
+
+- **Modifying Styles (`preamble.tex`)**:
+  Edit this file to change package imports, page margins, fonts, or custom command definitions.
 
 
 ## Acknowledgements
 
-Special thanks to Cao Zhi, my fellow PhD student in EEE at NTU. His invaluable help in refining this cheat sheet, especially his insights on Fourier and Z-transforms, has been instrumental in enhancing its accuracy and depth.
+This cheat sheet is built upon the excellent foundation of [**2023_NTU_EE7401_Cheat_Sheet**](https://github.com/JiangpengLI86/2023_NTU_EE7401_Cheat_Sheet.git).
+
+While the underlying LaTeX structure and some fundamental concepts originate from their work, this repository represents a **significant revision** tailored specifically for the **2025 Academic Year**.
+
+**Key modifications include:**
+- **Exam-Oriented Restructuring**: The content has been reorganized to facilitate faster referencing under exam conditions.
+- **Syllabus Alignment**: Definitions have been refined, and specific notes on **Random Processes** (which are subject to yearly variations) have been updated to align with the current NTU EE7401 curriculum.
+
+I explicitly thank the original author for their open-source contribution.
 
 
 ## License
@@ -32,6 +148,4 @@ Special thanks to Cao Zhi, my fellow PhD student in EEE at NTU. His invaluable h
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 
-Remember, this cheat sheet is meant to be your study buddy, not a substitute for actual studying. Use it wisely, and may the odds be ever in your favor in your academic endeavors!
-
-Happy Learning!
+**Hope this helps you ace the EE7401 exam. Good luck!** -->

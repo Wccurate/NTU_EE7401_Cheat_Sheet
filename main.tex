@@ -124,16 +124,13 @@ If we know a random variable $X \sim f_X(x)$ and the relationship between $x$ an
 \useshortskip \begin{equation*}
     f_Y(y) = \sum^k_{i=1}\frac{f_X(x_i)}{| g'(x_i) |}
 \end{equation*}
-This property can be used to compute probabilities for an arbitrary Gaussian r.v. from the distribution of the standard Gaussian r.v..
+% This property can be used to compute probabilities for an arbitrary Gaussian r.v. from the distribution of the standard Gaussian r.v..
 
 
-\bulletPoint{Generation of Random Variables}
-% Note: The random variables mentioned here are real "Variables". Human are able to generate variables that obey the uniform distribution $U(0, 1]$. However, it is hard to generate variables that obey corresponding probability distribution rules from other random distribution. Hence, we generate a number $y$ from $Y \sim U(0, 1]$ first, and then use it as the value of $F_X(x)$ ($X \sim Exp(\lambda)$) to find the corresponding $x$. By using this method, we are able to generate numbers ($x$) that obey the distribution rule of $Exp(\lambda)$. Hence, $Y = F^{-1}_X(x)$ where $X$ is the target random distribution.
-
+\bulletPoint{Generation of Random Variables}:
 \underline{From a distribution (x) to uniform (y):} 
 1. Find the CDF \( F_X(x) \) of the distribution from which \( x \) is sampled.
 2. Calculate \( y = F_X(x) \) for a given sample \( x \), which gives a uniform random variable \( y \) on the interval [0, 1].
-
 \underline{From uniform (y) to a distribution (x):} 
 1. Find the inverse of the CDF \( F_X^{-1}(y) \) of the desired distribution.
 2. Generate a uniform random variable \( y \) on the interval [0, 1].
@@ -149,25 +146,20 @@ This property can be used to compute probabilities for an arbitrary Gaussian r.v
 
 \bulletPoint{Properties of Joint and Marginal CDF}:\\
 $\lim_{x,y\rightarrow\infty} F_{X,Y}(x,y) = 1$; $\lim_{y\rightarrow - \infty} F_{X,Y}(x,y)=0$ and vice versa; $\lim_{y \rightarrow \infty} F_{X,Y}(x,y) = F_X(x)$ and $\lim_{x \rightarrow \infty} F_{X,Y}(x,y) = F_Y(y)$. The $F_X(x)$ and $F_Y(y)$ are marginal cdfs of $X$ and $Y$.
-
 \useshortskip \begin{equation*}
 \begin{split}
     & P\{ a < X \leq b, c < Y \leq d \} \\
     & = F(b,d) - F(a,d) - F(b,c) + F(a,c)
 \end{split}
 \end{equation*}
-
 X and Y are jointly continuous random variables if their joint cdf is continuous in both x and y. In this case:
-
 \useshortskip \begin{equation*}
 \begin{split}
     F_{X,Y}(x,y) = \int^x_{-\infty} \int^y_{- \infty} f_{X,Y}(u,v) dudv, \\[-7pt]
     x,y \in \textbf{R}\\[-5pt]
 \end{split}
 \end{equation*}
-
 If $F_{X,Y}(x,y)$ is differentiable in $x$ and $y$, then: 
-
 \useshortskip \begin{equation*}
     \begin{split}
         & f_{X,Y}(x,y) = \frac{\partial^2F(x,y)}{\partial x \partial y} \\
@@ -179,7 +171,6 @@ If $F_{X,Y}(x,y)$ is differentiable in $x$ and $y$, then:
         }{\Delta x \Delta y} 
     \end{split}
 \end{equation*}
-
 
 \bulletPoint{Properties of Joint and Marginal PDF}:
 $\int^{\infty}_{-\infty} \int^{\infty}_{-\infty} f_{X,Y}(x,y) dxdy= 1$; 
@@ -661,7 +652,9 @@ Discrete:
     \end{split}
 \end{equation*}
 
-Properties: If $x(t)$ is complex, then $S_{xx}(\omega)$ is non-negative and real. If $x(t)$ is complex, then $S_{xx}(\omega)$ is non-negative, real, and symmetric. $S_{xx}(\omega)$ is non-negative, proven by Wiener-Khinchin theorem. For the discrete process, the power spectrum is continuous and periodic with period 2pi.
+% Properties: If $x(t)$ is complex, then $S_{xx}(\omega)$ is non-negative and real. If $x(t)$ is complex, then $S_{xx}(\omega)$ is non-negative, real, and symmetric. $S_{xx}(\omega)$ is non-negative, proven by Wiener-Khinchin theorem. For the discrete process, the power spectrum is continuous and periodic with period 2pi.
+% Properties: If x(t) is real, then Sxx(ω) is non-negative, real, and symmetric. If x(t) is complex, then Sxx(ω) is non-negative and real (but not necessarily symmetric). Sxx(ω) is non-negative, proven by Wiener-Khinchin theorem. For the discrete process, the power spectrum is continuous and periodic with period 2π.
+\textbf{Properties:} If $x(t)$ is \textbf{real}, then $S_{xx}(\omega)$ is non-negative, real, and symmetric. If $x(t)$ is complex, then $S_{xx}(\omega)$ is non-negative and real (but not necessarily symmetric). $S_{xx}(\omega)$ is non-negative, proven by Wiener-Khinchin theorem. For the discrete process, the power spectrum is continuous and periodic with period $2\pi$.
 
 Type of power spectrum: 
 
@@ -925,6 +918,11 @@ Condition that the equality holds:
 %         \pi_{ij}[n_1, n_3] = \sum_r \pi_{ir}[n_1,n_2]\pi_{rj}[n_2,n_3]\\[-8pt]
 %     \end{split}
 % \end{equation*}
+\bulletPoint{Properties of Autocorrelation Function}
+\useshortskip
+\begin{equation*}
+|R_{xy}(\tau)|^2 \le R_{xx}(0)R_{yy}(0)
+\end{equation*}
 
 \bulletPoint{Markov Chain}  
 Properties:  
@@ -970,6 +968,29 @@ otherwise, $\mathbf{P}[n]$ depends on $n$ and the process is nonstationary.
 
 \bulletPoint{Stationary Markoff Chain}: If $P[2]=P[1]=P$ $\Longrightarrow P[n]=P, \forall n$. Or P is an eigenvector of the transition matrix. 
 
+\bulletPoint{Spectral Estimation Summary}  
+Finite process: $x_T(t)=x(t),|t|<T;0,|t|>T$.  
+\textbf{Autocorrelation:} 
+$R_{xx}(\tau)=E\{x(t+\tfrac{\tau}{2})x(t-\tfrac{\tau}{2})\}$,
+$R_T(\tau)=\tfrac{1}{2T}\!\int_{-T}^{T}x(t+\tfrac{\tau}{2})x(t-\tfrac{\tau}{2})dt$.  
+Option1: unbiased, high var.  
+Option2: biased, low var.  
+\textbf{Periodogram:}
+$X_T(\omega)=\!\int_{-T}^{T}\!x(t)e^{-j\omega t}dt,\;
+S_T(\omega)=\tfrac{1}{2T}|X_T(\omega)|^2
+=\tfrac{1}{2T}X_T(\omega)X_T^*(\omega)$.  
+\textbf{Bias:}
+$E\{S_T(\omega)\}=S_{xx}(\omega)$ if $S_{xx}$ const. on $1/T$.  
+\textbf{Data window:}
+$S_c(\omega)=\tfrac{1}{2T}|\!\int_{-T}^{T}\!c(t)x(t)e^{-j\omega t}dt|^2,\;
+E\{S_c\}=\tfrac{1}{4\pi T}S_{xx}*|C|^2$.  
+\textbf{Smoothed spectrum:}
+$S_w(\omega)=\!\int_{-2T}^{2T}\!w(\tau)R_T(\tau)e^{-j\omega\tau}d\tau,\;
+E\{S_w\}=\tfrac{1}{2\pi}S_{xx}*W$.  
+Bias–variance tradeoff:
+long $T\!\Rightarrow\!$small bias/large var,
+short $w(t)\!\Rightarrow\!$low var/high bias.
+
 
 \bulletPoint{Integration by Parts}
 \useshortskip \begin{equation*}
@@ -984,7 +1005,7 @@ otherwise, $\mathbf{P}[n]$ depends on $n$ and the process is nonstationary.
 \begin{split}
         & \sin(\alpha \pm \beta) = \sin \alpha \cos \beta \pm \cos \alpha \sin \beta \\[-3pt]
         & \cos(\alpha \pm \beta) = \cos \alpha \cos \beta \mp \sin \alpha \sin \beta \\[-3pt]
-        & \tan(\alpha \pm \beta) = \frac{\tan \alpha \pm \tan \beta}{1 \mp \tan \alpha \tan \beta}\\[-3pt]
+        % & \tan(\alpha \pm \beta) = \frac{\tan \alpha \pm \tan \beta}{1 \mp \tan \alpha \tan \beta}\\[-3pt]
         & \sin \alpha \cos \beta = 0.5[\sin(\alpha + \beta) + \sin(\alpha - \beta)]\\
         & \cos \alpha \sin \beta = 0.5[\sin(\alpha + \beta) - \sin(\alpha - \beta)]\\
         & \cos \alpha \cos \beta = 0.5[\cos(\alpha + \beta) + \cos(\alpha - \beta)]\\
@@ -1083,10 +1104,10 @@ RFT:
 
 \bulletPoint{Z-Transform Tricks}: $H(z)=1+0.5z^{-1}$ means current input plus half of the previous input $s[n]=w[n]+0.5w[n-1]$, in which $z^{-1}$ means one unit time delay. $H(z)=\frac{1}{1-z^{-1}}$ corresponds to $s[n]=w[n]+s[n-1]$.
 
-\bulletPoint{Fourier Transform}:$[\delta(t), 1], [u(t), \pi\delta(\omega)+\frac{1}{j\omega}], [c, c\cdot 2\pi \delta(\omega)], [\sin(\omega_0 t), j\pi (\delta(\omega-\omega_0) - \delta(\omega+\omega_0))], [\cos(\omega_0 t), \pi (\delta(\omega-\omega_0) + \delta(\omega+\omega_0))], [e^{at}, \frac{1}{j\omega - a}\forall \Re(a)\leq 0], [e^{-j\omega_0 t}, \newline \pi (\delta(\omega - \omega_0) + \delta(\omega + \omega_0))]
-[e^{j\omega_0 t}, \pi (\delta(\omega + \omega_0) + \delta(\omega - \omega_0))], [af(t)+bh(t), aF(\omega)+bH(\omega)], [f(t-t_0), e^{-j\omega t_0}F(\omega)], [e^{j\omega_0 t}f(t), \newline F(\omega-\omega_0)], [f(at), \frac{1}{|a|}F(\frac{\omega}{a})], \newline [\frac{d^nf(t)}{dt^n},  (j\omega)^nF(\omega)],[\int^t_{-\infty}f(\tau)d\tau, \newline \frac{1}{h\omega}F(\omega)+\pi F(0)\delta(\omega)]$
+% \bulletPoint{Fourier Transform}:$[\delta(t), 1], [u(t), \pi\delta(\omega)+\frac{1}{j\omega}], [c, c\cdot 2\pi \delta(\omega)], [\sin(\omega_0 t), j\pi (\delta(\omega-\omega_0) - \delta(\omega+\omega_0))], [\cos(\omega_0 t), \pi (\delta(\omega-\omega_0) + \delta(\omega+\omega_0))], [e^{at}, \frac{1}{j\omega - a}\forall \Re(a)\leq 0], [e^{-j\omega_0 t}, \newline \pi (\delta(\omega - \omega_0) + \delta(\omega + \omega_0))]
+% [e^{j\omega_0 t}, \pi (\delta(\omega + \omega_0) + \delta(\omega - \omega_0))], [af(t)+bh(t), aF(\omega)+bH(\omega)], [f(t-t_0), e^{-j\omega t_0}F(\omega)], [e^{j\omega_0 t}f(t), \newline F(\omega-\omega_0)], [f(at), \frac{1}{|a|}F(\frac{\omega}{a})], \newline [\frac{d^nf(t)}{dt^n},  (j\omega)^nF(\omega)],[\int^t_{-\infty}f(\tau)d\tau, \newline \frac{1}{h\omega}F(\omega)+\pi F(0)\delta(\omega)]$
 
-\bulletPoint{Z Transform}:$[\delta[n], 1], [u[n], \frac{1}{1 - z^{-1}}, \forall|z| > 1], [a^n u[n], \frac{1}{1 - az^{-1}}, \forall |z| > |a|], [n u[n], \newline \frac{z^{-1}}{(1 - z^{-1})^2}], [n^2 u[n], \frac{z^{-1}(1+z^{-1})}{(1 - z^{-1})^3}], [e^{an} u[n], \newline \frac{1}{1 - e^a z^{-1}}], [\sin(\omega_0 n) u[n], \newline \frac{z^{-1} \sin(\omega_0)}{1 - 2z^{-1} \cos(\omega_0) + z^{-2}}], [\cos(\omega_0 n) u[n], \newline \frac{1 - z^{-1} \cos(\omega_0)}{1 - 2z^{-1} \cos(\omega_0) + z^{-2}}], [a f[n] + b g[n], \newline a F(z) + b G(z)], [f[n - n_0], z^{-n_0} F(z)], \newline [f[n + n_0], z^{n_0} F(z) - \sum_{k=0}^{n_0-1} z^{n_0 - k} f[k]], \newline [a^n f[n],  F\left(\frac{z}{a}\right)], [n f[n], -z \frac{d}{dz} F(z)], [(f * g)[n], F(z) \cdot G(z)]$
+% \bulletPoint{Z Transform}:$[\delta[n], 1], [u[n], \frac{1}{1 - z^{-1}}, \forall|z| > 1], [a^n u[n], \frac{1}{1 - az^{-1}}, \forall |z| > |a|], [n u[n], \newline \frac{z^{-1}}{(1 - z^{-1})^2}], [n^2 u[n], \frac{z^{-1}(1+z^{-1})}{(1 - z^{-1})^3}], [e^{an} u[n], \newline \frac{1}{1 - e^a z^{-1}}], [\sin(\omega_0 n) u[n], \newline \frac{z^{-1} \sin(\omega_0)}{1 - 2z^{-1} \cos(\omega_0) + z^{-2}}], [\cos(\omega_0 n) u[n], \newline \frac{1 - z^{-1} \cos(\omega_0)}{1 - 2z^{-1} \cos(\omega_0) + z^{-2}}], [a f[n] + b g[n], \newline a F(z) + b G(z)], [f[n - n_0], z^{-n_0} F(z)], \newline [f[n + n_0], z^{n_0} F(z) - \sum_{k=0}^{n_0-1} z^{n_0 - k} f[k]], \newline [a^n f[n],  F\left(\frac{z}{a}\right)], [n f[n], -z \frac{d}{dz} F(z)], [(f * g)[n], F(z) \cdot G(z)]$
 
 % \delta[n] \rightarrow 1
 % u[n] \rightarrow \frac{1}{1 - z^{-1}}, \quad \text{for } |z| > 1
@@ -1103,30 +1124,35 @@ RFT:
 % n f[n] \rightarrow -z \frac{d}{dz} F(z)
 % (f * g)[n] \rightarrow F(z) \cdot G(z)
 
-\bulletPoint{Common PDF Transformations of Two RVs}  
-Given joint PDF $f_{X,Y}(x,y)$ and $Z=g(X,Y)$:
-\useshortskip
-\begin{equation*}
-f_Z(z)=\iint \delta(z-g(x,y))f_{X,Y}(x,y)\,dx\,dy
-\end{equation*}
+\bulletPoint{Common PDF Transformations (Independent $X,Y$)}
 
-\textbf{1. Linear: } $Z=aX+bY+c,\;
-f_Z(z)=\int\frac{1}{|b|}f_{X,Y}\!\left(x,\frac{z-c-a x}{b}\right)\!dx$
+\textbf{1. Linear: } $Z=aX+bY+c$  
+$f_Z(z)=\frac{1}{|b|}\!\int_{-\infty}^{\infty} 
+      f_X(x)\,f_Y\!\left(\frac{z-c-a x}{b}\right)dx$
 
-\textbf{2. Product: } $Z=aXY+b,\;
-f_Z(z)=\frac{1}{|a|}\!\int\!\frac{1}{|x|}f_{X,Y}\!\left(x,\frac{z-b}{a x}\right)\!dx$
+\textbf{2. Product: } $Z=aXY+b$  
+$f_Z(z)=\frac{1}{|a|}\!\int_{-\infty}^{\infty}
+      \frac{1}{|x|}\,f_X(x)\,f_Y\!\left(\frac{z-b}{a x}\right)dx$
 
-\textbf{3. Ratio: } $Z=a\frac{X}{Y}+b,\;
-f_Z(z)=\frac{1}{|a|}\!\int\!|y|f_{X,Y}\!\left(\frac{z-b}{a}y,y\right)\!dy$
+\textbf{3. Ratio: } $Z=a\frac{X}{Y}+b$  
+$f_Z(z)=\frac{1}{|a|}\!\int_{-\infty}^{\infty}
+      |y|\,f_X\!\left(\tfrac{z-b}{a}y\right)f_Y(y)\,dy$
 
-\textbf{4. Min: } $Z=\min(X,Y),\;
-F_Z=1-(1-F_X)(1-F_Y),\;
+\textbf{4. Minimum: } $Z=\min(X,Y)$  
+$F_Z=1-(1-F_X)(1-F_Y),\;
 f_Z=f_X(1-F_Y)+f_Y(1-F_X)$
 
-\textbf{5. Max: } $Z=\max(X,Y),\;
-F_Z=F_XF_Y,\;
+\textbf{5. Maximum: } $Z=\max(X,Y)$  
+$F_Z=F_XF_Y,\;
 f_Z=f_XF_Y+f_YF_X$
 
+\bulletPoint{Series Formulas}  
+A.P.: $S_n=\tfrac{n}{2}[2a+(n-1)d]=\tfrac{n(a+l)}{2}$  
+G.P.: $S_n=\tfrac{a(1-r^n)}{1-r},\;S_\infty=\tfrac{a}{1-r}\,(|r|<1)$
+
+\bulletPoint{Fourier Transform}: $[\delta(t), 1], [1, 2\pi\delta(\omega)], [u(t), \pi\delta(\omega)+\frac{1}{j\omega}], [e^{-at}u(t), \frac{1}{a+j\omega}], [\cos(\omega_0 t), \pi (\delta(\omega-\omega_0) + \delta(\omega+\omega_0))], [f(t-t_0), e^{-j\omega t_0}F(\omega)], [e^{j\omega_0 t}f(t), F(\omega-\omega_0)], [\frac{d^n f(t)}{dt^n}, (j\omega)^n F(\omega)]$
+
+\bulletPoint{Z Transform}: $[\delta[n], 1], [u[n], \frac{1}{1 - z^{-1}}], [a^n u[n], \frac{1}{1 - az^{-1}}], [f[n - n_0], z^{-n_0} F(z)], [a^n f[n], F\left(\frac{z}{a}\right)], [n f[n], -z \frac{d}{dz} F(z)], [(f * g)[n], F(z) \cdot G(z)]$
 
 \end{multicols*}
 
